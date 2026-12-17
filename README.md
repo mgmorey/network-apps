@@ -158,6 +158,50 @@ Emacs ignores directory-local variables on remote files unless
 with `(setq enable-remote-dir-locals t)`. Emacs then asks once to trust these
 directory-local variables.
 
+### Cygwin
+
+Install Cygwin 64-bit from the Cygwin setup program. At minimum, select the
+`gcc-core`, `gcc-g++`, `make`, `ninja`, `cmake`, `git`, `python3`, and
+`curl` packages. The following unattended setup command uses the Cygwin package
+mirror and installs the packages for `C:\cygwin64`:
+
+```powershell
+setup-x86_64.exe --quiet-mode --root C:\cygwin64 `
+  --packages gcc-core,gcc-g++,make,ninja,cmake,git,python3,curl `
+  --site https://mirrors.kernel.org/sourceware/cygwin/ `
+  --no-shortcuts --no-startmenu --no-desktop
+```
+
+Run Cygwin builds from a Cygwin Bash shell. The inherited Windows `PATH` does
+not reliably place Cygwin executables first, so set the Cygwin `PATH` explicitly:
+
+```sh
+export PATH=/usr/bin:/usr/local/bin:/bin:$PATH
+cd /cygdrive/c/Users/mgmor/git/network-apps
+
+cmake -S . -B build-cmake/cygwin-x64-debug \
+  -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_CXX_COMPILER=/usr/bin/g++
+cmake --build build-cmake/cygwin-x64-debug --parallel
+ctest --test-dir build-cmake/cygwin-x64-debug --output-on-failure
+```
+
+The Cygwin toolchain used for the verified build is GCC/G++ 17.0.0
+(experimental snapshot), CMake 4.4.5, Ninja 1.13.2, GNU Make 4.4.1, and Git
+2.51.0.
+
+Cygwin adds `_GNU_SOURCE` for portability declarations. Cygwin's
+AF_UNIX pathname `::connect()` implementation can block for the Unix socket
+client/server tests, so CMake excludes `test-socket-unix` on Cygwin. The
+remaining Cygwin CTest suite currently passes 14 tests, including socket-pair
+coverage. The Unix-domain client/server example pair is not built on Cygwin.
+
+Norton or another antivirus product may scan newly linked Cygwin executables.
+An exclusion for `C:\Users\mgmor\git\network-apps\build-cmake` can avoid repeated
+scans and startup delays. Use the narrowest practical exclusion and continue
+scanning source and published binaries.
+
 ### Visual Studio and MSVC
 
 Install Visual Studio with the **Desktop development with C++** workload,
@@ -405,7 +449,7 @@ the `ubuntu-x64-debug` preset, with all 14 CTest tests passing.
 | GNU/Linux | openSUSE Tumbleweed | 20261024 (x86_64) | 16.2.1 | 23.1.3 | N/A |
 | GNU/Linux | Ubuntu (Podman container) | 24.04 (x86_64) | 14.2.0 | N/A | N/A |
 | Unix | Apple macOS | 27.2.1 (arm64) | N/A | 21.0.0 | N/A |
-| Windows | Cygwin | 10.0 (amd64) | 16.0.0 | 21.1.8 | N/A |
+| Windows | Cygwin | 10.0 (amd64) | 17.0.0 | N/A | N/A |
 | Windows | MinGW | 10.0 (amd64) | 15.1.0 | 21.1.5 | N/A |
 | Windows | Visual Studio 2026 Professional | Windows (x64) | N/A | N/A | 19.51.36256.0 |
 
