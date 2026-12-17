@@ -6,6 +6,12 @@ project(network
     LANGUAGES CXX
 )
 
+if(CMAKE_SYSTEM_NAME STREQUAL "MSYS")
+    set(WIN32 TRUE)
+    set(UNIX FALSE)
+    set(MINGW TRUE)
+endif()
+
 if(NOT UNIX AND NOT WIN32)
     message(FATAL_ERROR
         "Unsupported operating system '${CMAKE_SYSTEM_NAME}'; "

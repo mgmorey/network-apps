@@ -202,6 +202,40 @@ An exclusion for `C:\Users\mgmor\git\network-apps\build-cmake` can avoid repeate
 scans and startup delays. Use the narrowest practical exclusion and continue
 scanning source and published binaries.
 
+### MSYS2 CLANG64
+
+Install MSYS2, open the **MSYS2 CLANG64** shell, and install the Clang64
+toolchain with:
+
+```sh
+pacman -Syu
+pacman -S --needed \
+  mingw-w64-clang-x86_64-clang \
+  mingw-w64-clang-x86_64-cmake \
+  mingw-w64-clang-x86_64-ninja \
+  mingw-w64-clang-x86_64-gdb
+```
+
+Restart the CLANG64 shell after package updates, then enter the repository and
+build with the Ninja generator:
+
+```sh
+export PATH=/clang64/bin:/usr/bin:/bin:$PATH
+cd /c/Users/mgmor/git/network-apps
+
+cmake -S . -B build-cmake/msys2-clang64-debug \
+  -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_CXX_COMPILER=/clang64/bin/clang++
+cmake --build build-cmake/msys2-clang64-debug --parallel
+ctest --test-dir build-cmake/msys2-clang64-debug --output-on-failure
+```
+
+The verified MSYS2 CLANG64 toolchain is Clang 23.1.3,
+CMake 4.5.1, and Ninja 1.13.2. CMake recognizes the MSYS system name and
+selects Windows/MinGW sources and WinSock automatically. This build currently
+passes 13 CTest tests.
+
 ### Visual Studio and MSVC
 
 Install Visual Studio with the **Desktop development with C++** workload,
@@ -450,7 +484,7 @@ the `ubuntu-x64-debug` preset, with all 14 CTest tests passing.
 | GNU/Linux | Ubuntu (Podman container) | 24.04 (x86_64) | 14.2.0 | N/A | N/A |
 | Unix | Apple macOS | 27.2.1 (arm64) | N/A | 21.0.0 | N/A |
 | Windows | Cygwin | 10.0 (amd64) | 17.0.0 | N/A | N/A |
-| Windows | MinGW | 10.0 (amd64) | 15.1.0 | 21.1.5 | N/A |
+| Windows | MSYS2 CLANG64 | 10.0 (amd64) | N/A | 23.1.3 | N/A |
 | Windows | Visual Studio 2026 Professional | Windows (x64) | N/A | N/A | 19.51.36256.0 |
 
 The various OS ports have been tested on the following processors:
