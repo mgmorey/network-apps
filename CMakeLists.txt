@@ -13,6 +13,10 @@ if(NOT UNIX AND NOT WIN32)
     )
 endif()
 
+if(CYGWIN)
+    add_compile_definitions(_GNU_SOURCE)
+endif()
+
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CTest)
@@ -774,8 +778,14 @@ if(BUILD_TESTING)
     if(UNIX)
         add_test_executable(test-socket-pair src/unix/test-socket-pair.cpp)
         set_tests_properties(test-socket-pair PROPERTIES LABELS "unit;unix")
-        add_test_executable(test-socket-unix src/unix/test-socket-unix.cpp)
-        set_tests_properties(test-socket-unix PROPERTIES LABELS "unit;unix")
+        if(NOT CYGWIN)
+            add_test_executable(test-socket-unix src/unix/test-socket-unix.cpp)
+            set_tests_properties(test-socket-unix PROPERTIES LABELS "unit;unix")
+        else()
+            message(STATUS
+                "Cygwin AF_UNIX pathname connect tests are disabled because Cygwin can block in ::connect()"
+            )
+        endif()
     endif()
 endif()
 
