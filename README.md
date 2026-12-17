@@ -236,6 +236,40 @@ CMake 4.5.1, and Ninja 1.13.2. CMake recognizes the MSYS system name and
 selects Windows/MinGW sources and WinSock automatically. This build currently
 passes 13 CTest tests.
 
+### MSYS2 MINGW64
+
+Install MSYS2, open the **MSYS2 MINGW64** shell, and install the MINGW64
+toolchain with:
+
+```sh
+pacman -Syu
+pacman -S --needed \
+  mingw-w64-x86_64-gcc \
+  mingw-w64-x86_64-cmake \
+  mingw-w64-x86_64-ninja \
+  mingw-w64-x86_64-gdb
+```
+
+Restart the MINGW64 shell after package updates, then enter the repository and
+build with the Ninja generator:
+
+```sh
+export PATH=/mingw64/bin:/usr/bin:/bin:$PATH
+cd /c/Users/mgmor/git/network-apps
+
+cmake -S . -B build-cmake/msys2-mingw64-debug \
+  -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_CXX_COMPILER=/mingw64/bin/g++
+cmake --build build-cmake/msys2-mingw64-debug --parallel
+ctest --test-dir build-cmake/msys2-mingw64-debug --output-on-failure
+```
+
+The verified MSYS2 MINGW64 toolchain is GCC/G++ 16.2.0,
+CMake 4.5.1, and Ninja 1.13.2. CMake recognizes the MSYS system name and
+selects Windows/MinGW sources and WinSock automatically. This build currently
+passes 13 CTest tests.
+
 ### Visual Studio and MSVC
 
 Install Visual Studio with the **Desktop development with C++** workload,
@@ -485,6 +519,7 @@ the `ubuntu-x64-debug` preset, with all 14 CTest tests passing.
 | Unix | Apple macOS | 27.2.1 (arm64) | N/A | 21.0.0 | N/A |
 | Windows | Cygwin | 10.0 (amd64) | 17.0.0 | N/A | N/A |
 | Windows | MSYS2 CLANG64 | 10.0 (amd64) | N/A | 23.1.3 | N/A |
+| Windows | MSYS2 MINGW64 | 10.0 (amd64) | 16.2.0 | N/A | N/A |
 | Windows | Visual Studio 2026 Professional | Windows (x64) | N/A | N/A | 19.51.36256.0 |
 
 The various OS ports have been tested on the following processors:
