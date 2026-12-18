@@ -67,7 +67,7 @@
       }
     },
     {
-      "name": "ubuntu-base",
+      "name": "linux-base",
       "hidden": true,
       "generator": "Unix Makefiles",
       "condition": {
@@ -78,7 +78,7 @@
     },
     {
       "name": "ubuntu-x64-default",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu x64 Default",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-default",
       "cacheVariables": {
@@ -87,7 +87,7 @@
     },
     {
       "name": "ubuntu-x64-debug",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu x64 Debug",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-debug",
       "cacheVariables": {
@@ -96,7 +96,7 @@
     },
     {
       "name": "ubuntu-x64-minimal",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu x64 Minimal",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-minimal",
       "cacheVariables": {
@@ -105,7 +105,7 @@
     },
     {
       "name": "ubuntu-x64-release",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu x64 Release",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-release",
       "cacheVariables": {
@@ -114,7 +114,7 @@
     },
     {
       "name": "ubuntu-x64-small",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu x64 Small",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-small",
       "cacheVariables": {
@@ -123,7 +123,7 @@
     },
     {
       "name": "ubuntu-arm64-default",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu arm64 Default",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-default",
       "cacheVariables": {
@@ -132,7 +132,7 @@
     },
     {
       "name": "ubuntu-arm64-debug",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu arm64 Debug",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-debug",
       "cacheVariables": {
@@ -141,7 +141,7 @@
     },
     {
       "name": "ubuntu-arm64-minimal",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu arm64 Minimal",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-minimal",
       "cacheVariables": {
@@ -150,7 +150,7 @@
     },
     {
       "name": "ubuntu-arm64-release",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu arm64 Release",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-release",
       "cacheVariables": {
@@ -159,7 +159,7 @@
     },
     {
       "name": "ubuntu-arm64-small",
-      "inherits": "ubuntu-base",
+      "inherits": "linux-base",
       "displayName": "Ubuntu arm64 Small",
       "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-small",
       "cacheVariables": {
