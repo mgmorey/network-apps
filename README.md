@@ -522,7 +522,7 @@ Ninja 1.11.1, GNU Make 4.4.1, and Git 2.43.0 are installed on this host.
 | GNU/Linux | Debian | 13 (x86_64) | 14.2.0 | 19.1.7 | N/A |
 | GNU/Linux | Fedora | 42 (x86_64) | 15.2.1 | 20.1.8 | N/A |
 | GNU/Linux | Oracle | 9.8 (x86_64) | 14.2.1 | 21.1.8 | N/A |
-| GNU/Linux | openSUSE Tumbleweed | 20261024 (x86_64) | 16.2.1 | 23.1.3 | N/A |
+| GNU/Linux | openSUSE Tumbleweed | 20261219 (x86_64) | 16.2.1 | 23.1.7 | N/A |
 | GNU/Linux | Ubuntu (WSL2) | 24.04.5 (x86_64) | 13.3.0 | 20.1.2 | N/A |
 | GNU/Linux | Ubuntu (Podman container) | 24.04 (x86_64) | 14.2.0 | N/A | N/A |
 | Unix | Apple macOS | 27.2.1 (arm64) | N/A | 21.0.0 | N/A |
@@ -536,4 +536,4 @@ The various OS ports have been tested on the following processors:
 | CPU ISA | CPU Vendor and Microarchitecture | 32 bit | 64 bit |
 |---------|----------------------------------|--------|--------|
 | ARMv8.4-A | Apple M1 | N/A | arm64 |
-| x86-64 | Intel Silvermont, Kaby Lake, and Coffee Lake | N/A | amd64 / x86_64 |
+| x86-64 | Intel Silvermont, Kaby Lake, Coffee Lake, and Alder Lake-S (Core i7-12700) | N/A | amd64 / x86_64 |
