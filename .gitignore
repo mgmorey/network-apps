@@ -1,9 +1,6 @@
 # Aider
 .aider*
 
-# CMake build directories
-/build-vs/
-
 # Apple macOS metadata
 .DS_Store
 
@@ -148,6 +145,4 @@ unix-client
 unix-server
 
 # Build directories
-build-cmake/
-build-xcode/
-build/
+/build*/
