@@ -4,9 +4,9 @@
       . (let* ((remote (file-remote-p default-directory))
                (preset
                 (cond
-                 (remote "ubuntu-x64-debug")
+                 (remote "linux-x64-debug")
                  ((eq system-type 'darwin) "macos-arm64-debug")
-                 ((eq system-type 'gnu/linux) "ubuntu-x64-debug")
+                 ((eq system-type 'gnu/linux) "linux-x64-debug")
                  (t (error "No CMake preset for %s" system-type))))
                (build-dir (concat "build-cmake/" preset))
                (debug-adapter (if (and (not remote)

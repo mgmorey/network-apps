@@ -77,91 +77,91 @@
       }
     },
     {
-      "name": "ubuntu-x64-default",
+      "name": "linux-x64-default",
       "inherits": "linux-base",
-      "displayName": "Ubuntu x64 Default",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-default",
+      "displayName": "Linux x64 Default",
+      "binaryDir": "${sourceDir}/build-cmake/linux-x64-default",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Default"
       }
     },
     {
-      "name": "ubuntu-x64-debug",
+      "name": "linux-x64-debug",
       "inherits": "linux-base",
-      "displayName": "Ubuntu x64 Debug",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-debug",
+      "displayName": "Linux x64 Debug",
+      "binaryDir": "${sourceDir}/build-cmake/linux-x64-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
-      "name": "ubuntu-x64-minimal",
+      "name": "linux-x64-minimal",
       "inherits": "linux-base",
-      "displayName": "Ubuntu x64 Minimal",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-minimal",
+      "displayName": "Linux x64 Minimal",
+      "binaryDir": "${sourceDir}/build-cmake/linux-x64-minimal",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Minimal"
       }
     },
     {
-      "name": "ubuntu-x64-release",
+      "name": "linux-x64-release",
       "inherits": "linux-base",
-      "displayName": "Ubuntu x64 Release",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-release",
+      "displayName": "Linux x64 Release",
+      "binaryDir": "${sourceDir}/build-cmake/linux-x64-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
     {
-      "name": "ubuntu-x64-small",
+      "name": "linux-x64-small",
       "inherits": "linux-base",
-      "displayName": "Ubuntu x64 Small",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-x64-small",
+      "displayName": "Linux x64 Small",
+      "binaryDir": "${sourceDir}/build-cmake/linux-x64-small",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Small"
       }
     },
     {
-      "name": "ubuntu-arm64-default",
+      "name": "linux-arm64-default",
       "inherits": "linux-base",
-      "displayName": "Ubuntu arm64 Default",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-default",
+      "displayName": "Linux arm64 Default",
+      "binaryDir": "${sourceDir}/build-cmake/linux-arm64-default",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Default"
       }
     },
     {
-      "name": "ubuntu-arm64-debug",
+      "name": "linux-arm64-debug",
       "inherits": "linux-base",
-      "displayName": "Ubuntu arm64 Debug",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-debug",
+      "displayName": "Linux arm64 Debug",
+      "binaryDir": "${sourceDir}/build-cmake/linux-arm64-debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     },
     {
-      "name": "ubuntu-arm64-minimal",
+      "name": "linux-arm64-minimal",
       "inherits": "linux-base",
-      "displayName": "Ubuntu arm64 Minimal",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-minimal",
+      "displayName": "Linux arm64 Minimal",
+      "binaryDir": "${sourceDir}/build-cmake/linux-arm64-minimal",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Minimal"
       }
     },
     {
-      "name": "ubuntu-arm64-release",
+      "name": "linux-arm64-release",
       "inherits": "linux-base",
-      "displayName": "Ubuntu arm64 Release",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-release",
+      "displayName": "Linux arm64 Release",
+      "binaryDir": "${sourceDir}/build-cmake/linux-arm64-release",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
     {
-      "name": "ubuntu-arm64-small",
+      "name": "linux-arm64-small",
       "inherits": "linux-base",
-      "displayName": "Ubuntu arm64 Small",
-      "binaryDir": "${sourceDir}/build-cmake/ubuntu-arm64-small",
+      "displayName": "Linux arm64 Small",
+      "binaryDir": "${sourceDir}/build-cmake/linux-arm64-small",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Small"
       }
@@ -218,53 +218,53 @@
       "configuration": "Small"
     },
     {
-      "name": "ubuntu-x64-default",
-      "configurePreset": "ubuntu-x64-default",
+      "name": "linux-x64-default",
+      "configurePreset": "linux-x64-default",
       "configuration": "Default"
     },
     {
-      "name": "ubuntu-x64-debug",
-      "configurePreset": "ubuntu-x64-debug",
+      "name": "linux-x64-debug",
+      "configurePreset": "linux-x64-debug",
       "configuration": "Debug"
     },
     {
-      "name": "ubuntu-x64-minimal",
-      "configurePreset": "ubuntu-x64-minimal",
+      "name": "linux-x64-minimal",
+      "configurePreset": "linux-x64-minimal",
       "configuration": "Minimal"
     },
     {
-      "name": "ubuntu-x64-release",
-      "configurePreset": "ubuntu-x64-release",
+      "name": "linux-x64-release",
+      "configurePreset": "linux-x64-release",
       "configuration": "Release"
     },
     {
-      "name": "ubuntu-x64-small",
-      "configurePreset": "ubuntu-x64-small",
+      "name": "linux-x64-small",
+      "configurePreset": "linux-x64-small",
       "configuration": "Small"
     },
     {
-      "name": "ubuntu-arm64-default",
-      "configurePreset": "ubuntu-arm64-default",
+      "name": "linux-arm64-default",
+      "configurePreset": "linux-arm64-default",
       "configuration": "Default"
     },
     {
-      "name": "ubuntu-arm64-debug",
-      "configurePreset": "ubuntu-arm64-debug",
+      "name": "linux-arm64-debug",
+      "configurePreset": "linux-arm64-debug",
       "configuration": "Debug"
     },
     {
-      "name": "ubuntu-arm64-minimal",
-      "configurePreset": "ubuntu-arm64-minimal",
+      "name": "linux-arm64-minimal",
+      "configurePreset": "linux-arm64-minimal",
       "configuration": "Minimal"
     },
     {
-      "name": "ubuntu-arm64-release",
-      "configurePreset": "ubuntu-arm64-release",
+      "name": "linux-arm64-release",
+      "configurePreset": "linux-arm64-release",
       "configuration": "Release"
     },
     {
-      "name": "ubuntu-arm64-small",
-      "configurePreset": "ubuntu-arm64-small",
+      "name": "linux-arm64-small",
+      "configurePreset": "linux-arm64-small",
       "configuration": "Small"
     },
     {
@@ -320,80 +320,80 @@
       }
     },
     {
-      "name": "ubuntu-x64-default",
-      "configurePreset": "ubuntu-x64-default",
+      "name": "linux-x64-default",
+      "configurePreset": "linux-x64-default",
       "configuration": "Default",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-x64-debug",
-      "configurePreset": "ubuntu-x64-debug",
+      "name": "linux-x64-debug",
+      "configurePreset": "linux-x64-debug",
       "configuration": "Debug",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-x64-minimal",
-      "configurePreset": "ubuntu-x64-minimal",
+      "name": "linux-x64-minimal",
+      "configurePreset": "linux-x64-minimal",
       "configuration": "Minimal",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-x64-release",
-      "configurePreset": "ubuntu-x64-release",
+      "name": "linux-x64-release",
+      "configurePreset": "linux-x64-release",
       "configuration": "Release",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-x64-small",
-      "configurePreset": "ubuntu-x64-small",
+      "name": "linux-x64-small",
+      "configurePreset": "linux-x64-small",
       "configuration": "Small",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-arm64-default",
-      "configurePreset": "ubuntu-arm64-default",
+      "name": "linux-arm64-default",
+      "configurePreset": "linux-arm64-default",
       "configuration": "Default",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-arm64-debug",
-      "configurePreset": "ubuntu-arm64-debug",
+      "name": "linux-arm64-debug",
+      "configurePreset": "linux-arm64-debug",
       "configuration": "Debug",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-arm64-minimal",
-      "configurePreset": "ubuntu-arm64-minimal",
+      "name": "linux-arm64-minimal",
+      "configurePreset": "linux-arm64-minimal",
       "configuration": "Minimal",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-arm64-release",
-      "configurePreset": "ubuntu-arm64-release",
+      "name": "linux-arm64-release",
+      "configurePreset": "linux-arm64-release",
       "configuration": "Release",
       "output": {
         "outputOnFailure": true
       }
     },
     {
-      "name": "ubuntu-arm64-small",
-      "configurePreset": "ubuntu-arm64-small",
+      "name": "linux-arm64-small",
+      "configurePreset": "linux-arm64-small",
       "configuration": "Small",
       "output": {
         "outputOnFailure": true

@@ -105,7 +105,7 @@ podman build -t network-apps-build:24.04 -f Containerfile.ubuntu .
 
 To pull the base image from a registry mirror, add
 `--build-arg BASE_IMAGE=<mirror>/library/ubuntu:24.04`. Mount the source tree
-into the container and run the Ubuntu presets there. The `--userns=keep-id`
+into the container and run the Linux presets there. The `--userns=keep-id`
 option keeps build output owned by the invoking user, and `:Z` relabels the
 mount for SELinux hosts:
 
@@ -113,23 +113,29 @@ mount for SELinux hosts:
 podman run --rm --userns=keep-id \
   -v "$PWD":/src:Z -w /src \
   network-apps-build:24.04 \
-  sh -c 'cmake --preset ubuntu-x64-debug && \
-         cmake --build --preset ubuntu-x64-debug --parallel && \
-         ctest --preset ubuntu-x64-debug'
+  sh -c 'cmake --preset linux-x64-debug && \
+         cmake --build --preset linux-x64-debug --parallel && \
+         ctest --preset linux-x64-debug'
 ```
 
 The presets use the Unix Makefiles generator and are enabled on any Linux
 host, so they also work outside the container when a suitable toolchain is
-installed. Build files are written to `build-cmake/ubuntu-x64-debug`. The
-Ubuntu presets mirror the macOS presets, without the architecture setting:
+installed. Build files are written to `build-cmake/linux-x64-debug`. The
+Linux presets mirror the macOS presets, without an enforced architecture
+setting. Choose the name matching the host or configured toolchain:
 
 | Preset | Architecture | Build type |
 |--------|--------------|------------|
-| `ubuntu-x64-default` | x64 | Default |
-| `ubuntu-x64-debug` | x64 | Debug |
-| `ubuntu-x64-minimal` | x64 | Minimal |
-| `ubuntu-x64-release` | x64 | Release |
-| `ubuntu-x64-small` | x64 | Small |
+| `linux-x64-default` | x64 | Default |
+| `linux-x64-debug` | x64 | Debug |
+| `linux-x64-minimal` | x64 | Minimal |
+| `linux-x64-release` | x64 | Release |
+| `linux-x64-small` | x64 | Small |
+| `linux-arm64-default` | arm64 | Default |
+| `linux-arm64-debug` | arm64 | Debug |
+| `linux-arm64-minimal` | arm64 | Minimal |
+| `linux-arm64-release` | arm64 | Release |
+| `linux-arm64-small` | arm64 | Small |
 
 Each preset has matching configure, build, and test preset names.
 
@@ -145,11 +151,11 @@ podman run -d --name network-apps-dev --userns=keep-id \
 ```
 
 Visit `/podman:network-apps-dev:/src/` and run `M-x gdb` there to debug the
-binaries in `build-cmake/ubuntu-x64-debug` with the container's GDB. The
+binaries in `build-cmake/linux-x64-debug` with the container's GDB. The
 `dape` package can debug through GDB's Debug Adapter Protocol support instead:
 run `M-x dape`, which defaults to `unix-server`; edit the `:program` value to
 debug another binary such as `unix-client`. The `.dir-locals.el` file selects
-the macOS ARM64 preset for local macOS Emacs and the Ubuntu x64 preset for
+the macOS ARM64 preset for local macOS Emacs and the Linux x64 preset for
 Linux or Podman remote Emacs. It sets `M-x compile` to configure and build with
 that preset, selects Dape's `lldb-dap` adapter on local macOS and GDB on Linux
 or Podman, and points Eglot at the corresponding `compile_commands.json`.
@@ -507,10 +513,12 @@ Windows-specific sources and WinSock library.
 This project has been tested on the following platforms and toolchains. The
 Visual Studio 2026 row records a successful CMake configure and build, with all
 12 CTest tests passing. The Ubuntu row records a Podman container build with
-the `ubuntu-x64-debug` preset, with all 14 CTest tests passing.
+the predecessor of the `linux-x64-debug` preset, with all 14 CTest tests
+passing.
 
 | OS Family | Distro / Environment | OS Version (Port) | GCC | Clang | MSVC |
 |-----------|----------------------|-------------------|-----|-------|-------|
+| GNU/Linux | Debian | 13 (aarch64) | 14.2.0 | 22.1.8 | N/A |
 | GNU/Linux | Debian | 13 (x86_64) | 14.2.0 | 19.1.7 | N/A |
 | GNU/Linux | Fedora | 42 (x86_64) | 15.2.1 | 20.1.8 | N/A |
 | GNU/Linux | Oracle | 9.8 (x86_64) | 14.2.1 | 21.1.8 | N/A |
